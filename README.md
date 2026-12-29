@@ -32,7 +32,7 @@ Pure **Apple Silicon MLX / Metal** port of [YuxueYang1204/WorldVerse](https://gi
 
 ## Quick Start
 
-Pre-converted MLX quantized weights are hosted at [vanch007/WorldVerse-AR-MLX](https://huggingface.co/vanch007/WorldVerse-AR-MLX) (`worldverse_ar_q4.safetensors` `10G`, `worldverse_ar_q8.safetensors` `18G`, `clip_vision_bf16.safetensors` `1.2G`, `lightvae-lite-wan21-decoder.safetensors` `68M`, `config.json`, `quant_meta_*.json`). Also requires standard `Wan2.1` `umt5_xxl_bf16.safetensors`, `umt5_tokenizer.json`, and `wan21_vae_bf16.safetensors` (reused from `vanast-mlx` in local config, or downloaded from upstream).
+Pre-converted `Q4` MLX quantized weights are hosted at [vanch007/WorldVerse-AR-MLX](https://huggingface.co/vanch007/WorldVerse-AR-MLX) (`worldverse_ar_q4.safetensors` `10G`, `clip_vision_bf16.safetensors` `1.2G`, `lightvae-lite-wan21-decoder.safetensors` `68M`, `config.json`, `quant_meta_q4.json`; `Q8` can be reproduced locally from upstream `Yuppie1204/WorldVerse-AR` via `python3 -m worldverse_mlx.convert --precisions q8`). Also requires standard `Wan2.1` `umt5_xxl_bf16.safetensors`, `umt5_tokenizer.json`, and `wan21_vae_bf16.safetensors` (reused from `vanast-mlx` in local config, or downloaded from upstream).
 
 ```bash
 # Download MLX weights from Hugging Face
