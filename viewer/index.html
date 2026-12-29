@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WorldVerse-AR MLX — Apple Silicon Preview</title>
+<style>
+  :root {
+    --bg: #0b0d12; --panel: #13171f; --border: #2c3444;
+    --cyan: #38bdf8; --amber: #fbbf24; --green: #34d399;
+    --text: #f2f5fa; --muted: #94a3b8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.5;
+  }
+  header {
+    padding: 20px 32px; background: #10141d; border-bottom: 2px solid var(--cyan);
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+  header .tag {
+    font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--green); background: rgba(52, 211, 153, 0.12); padding: 6px 12px; border-radius: 999px;
+    border: 1px solid rgba(52, 211, 153, 0.35);
+  }
+  main { max-width: 1320px; margin: 0 auto; padding: 28px 24px 60px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 14px;
+    padding: 20px 24px; margin-bottom: 24px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 900px) { .grid-2 { grid-template-columns: 1fr; } }
+  video { width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #000; }
+  h2 { margin: 0 0 12px; font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--cyan); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+  pre {
+    margin: 0; padding: 14px 16px; border-radius: 10px; background: #080a0f;
+    border: 1px solid var(--border); overflow-x: auto; font-size: 13px; color: #dbeafe;
+  }
+  .pill { font-size: 12px; color: var(--amber); font-weight: 600; }
+  .muted { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>WorldVerse-AR · Pure Apple Silicon MLX</h1>
+    <div class="muted">4-Step Streaming World Model (Wan2.1-I2V-14B + Plücker + RankRoPE + Metal 3DGS + LightVAE Lite)</div>
+  </div>
+  <span class="tag">Apple Silicon Only · Zero CUDA · Apache-2.0</span>
+</header>
+<main>
+  <div class="card">
+    <h2>1080p Full HD Demo — 8x H20 Target vs 4-Step Pure MLX on Single Mac</h2>
+    <video controls playsinline loop src="../outputs/worldverse_ar_mlx_demo_1080p.mp4"></video>
+    <p class="muted" style="margin:10px 0 0">Left: Static input anchor + synced top-down 3D camera loop trajectory. Right: 4-step WorldVerse-AR world traversal + raw Metal 3DGS guidance preview. All loading/denoising/decode idle frames removed.</p>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h2>Side-by-Side (Metal 3DGS → MLX Denoised)</h2>
+      <video controls playsinline loop src="../outputs/bench_q8_8f_chunk/rendering_vs_generation.mp4"></video>
+    </div>
+    <div class="card">
+      <h2>Low-RAM Q4 Quick Start</h2>
+      <pre>PYTHONPATH=. python3 -m worldverse_mlx.cli \
+  --config configs/worldverse_ar_mlx.yaml \
+  --input examples/classroom_one_loop_ar \
+  --output outputs/run_q4_nokv \
+  --precision q4 --no-kv-cache \
+  --width 832 --height 480 --max-frames 8 --fps 8</pre>
+      <p class="muted" style="margin-top:12px">Weights live flat in <code>/Volumes/1T ssd/models/worldverse-ar-mlx/</code> (zero nested dirs, zero symlinks). Reuses verified <code>UMT5-XXL</code> &amp; <code>Wan2.1 VAE</code> from <code>vanast-mlx</code>.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Mac Unified Memory Tier Guide (Replace with Measured Telemetry JSON)</h2>
+    <p class="pill">See BENCHMARK.md &amp; outputs/benchmark_summary.json for exact measured M3 Max 128GB numbers.</p>
+    <table id="bench-table">
+      <thead><tr><th>Mac Tier</th><th>Preset</th><th>Expected Status</th></tr></thead>
+      <tbody>
+        <tr><td>16GB / 18GB</td><td>N/A</td><td>Not recommended (heavy swap with browser open on 17.28B weights + KV cache)</td></tr>
+        <tr><td>24GB</td><td>q4 + staged offload</td><td>Borderline experimental (close Chrome / large apps)</td></tr>
+        <tr><td>32–36GB</td><td>q4 + staged offload</td><td>Recommended entry tier with Chrome open</td></tr>
+        <tr><td>48–64GB</td><td>q4 / q8 + staged offload</td><td>Smooth multi-chunk loop headroom</td></tr>
+        <tr><td>128GB+</td><td>q8 / bf16 resident</td><td>M3 Max measured baseline</td></tr>
+      </tbody>
+    </table>
+  </div>
+</main>
+</body>
+</html>

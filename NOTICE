@@ -1,0 +1,15 @@
+worldverse-mlx — NOTICE
+========================
+
+This repository is an independent pure Apple Silicon MLX port of:
+  - YuxueYang1204/WorldVerse (Apache License 2.0)
+    https://github.com/YuxueYang1204/WorldVerse
+    https://huggingface.co/Yuppie1204/WorldVerse-AR
+
+Selected pure MLX building blocks are adapted from read-only local reference ports:
+  - Wan2.1 16-ch Causal 3D VAE & streamed BF16 UMT5-XXL reader patterns (vanast-mlx / Wan-AI, Apache-2.0)
+  - Metal tile-based 3DGS rasterizer pattern (openpersongs-mlx, MIT)
+  - LightVAE Lite v1 Wan2.1 decoder architecture (ModelTC/LightVAE, Apache-2.0)
+  - Niantic SPZ v1/v2/v3 decoding spec (nianticlabs/spz, MIT)
+
+Original copyright and license notices are retained in LICENSE.

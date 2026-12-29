@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "worldverse-mlx"
+version = "0.1.0"
+description = "Pure Apple Silicon MLX port of YuxueYang1204/WorldVerse (WorldVerse-AR 4-step streaming)"
+requires-python = ">=3.10"
+license = {text = "Apache-2.0"}
+dependencies = [
+    "mlx>=0.26.0",
+    "numpy",
+    "pillow",
+    "pyyaml",
+    "tokenizers",
+]
+
+[project.scripts]
+worldverse-mlx = "worldverse_mlx.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["worldverse_mlx*"]

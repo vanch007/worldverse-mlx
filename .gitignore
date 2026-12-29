@@ -1,0 +1,23 @@
+# Upstream read-only reference checkout & downloaded examples
+upstream_ref/
+examples/
+
+# Generated outputs, videos, logs & caches
+/outputs/
+/models/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+
+# Local planning scratch
+task_plan.md
+findings.md
+progress.md
+.ai_project.md
+.ai_memory.md
+
+# OS artifacts
+.DS_Store
+._*

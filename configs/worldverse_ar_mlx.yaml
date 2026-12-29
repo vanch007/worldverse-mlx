@@ -1,0 +1,25 @@
+# Pure Apple Silicon MLX preset for Yuppie1204/WorldVerse-AR (4-step streaming)
+mode: ar
+model_dir: /Volumes/1T ssd/models/worldverse-ar-mlx
+t5_path: /Volumes/1T ssd/models/vanast-mlx/umt5_xxl_bf16.safetensors
+tokenizer_path: /Volumes/1T ssd/models/vanast-mlx/umt5_tokenizer.json
+vae_path: /Volumes/1T ssd/models/vanast-mlx/wan21_vae_bf16.safetensors
+
+precision: q4 # q4 | q8 | bf16
+width: 832
+height: 480
+fps: 8
+seed: 0
+num_inference_steps: 4
+cfg_scale: 1.0
+shift: 5.0
+render_opacity_threshold: 0.5
+vae_frame_batch_size: 1
+
+# MLX Apple Silicon acceleration switches (replaces SageAttention / SM90 FP8 / CUDA gsplat)
+attn_backend: mlx_sdpa
+gs_backend: mlx_metal_rgbed
+kv_cache: true
+condition_cache: true
+staged_encoder_offload: true
+lightvae_lite: true
